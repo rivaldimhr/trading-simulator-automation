@@ -1,0 +1,15 @@
+{
+  "name": "trading-simulator-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UI automation (Playwright) untuk Trading Simulator QA Pre-Test",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen https://trading-simulator-qa-test.netlify.app"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0"
+  }
+}

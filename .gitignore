@@ -1,0 +1,10 @@
+node_modules/
+playwright/test-results/
+playwright/playwright-report/
+playwright/blob-report/
+__pycache__/
+.pytest_cache/
+.venv/
+selenium/reports/
+selenium/screenshots/
+.DS_Store
