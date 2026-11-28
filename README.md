@@ -5,7 +5,7 @@ UI automation script untuk **Part 2 – Automation Testing** pada QA Technical T
 - **Aplikasi yang diuji:** https://trading-simulator-qa-test.netlify.app
 - **Framework:** Playwright (JavaScript) dan Selenium (Python + pytest)
 - **Pola:** Page Object Model – semua locator ada di satu file per framework
-- **Manual test case:** Google Sheet tab *UI Test Cases* (UI-040 s.d. UI-049)
+- **Bug terkait:** BUG-001 (asumsi Part 4) dan BUG-003 (ditemukan oleh UI-050) di Google Sheet tab *Bug Report*
 
 ## Cakupan test
 
@@ -24,6 +24,8 @@ Setiap test membuka aplikasi lalu login otomatis dengan akun tester demo (**Acco
 ## Hasil eksekusi terakhir
 
 `6 passed, 1 failed` di kedua framework.
+
+> **UI-049 lulus:** double click tombol Beli hanya menghasilkan 1 order, sehingga skenario double-submit pada Part 4 (BUG-001) tidak terjadi pada versi simulator saat diuji (28 November 2026).
 
 > **UI-050 gagal karena bug di aplikasi:** jumlah dengan tepat 3 angka desimal (mis. `0.001`, `0.002`) dibaca sebagai ribuan (`0.001` → 1 BTC), sehingga total biaya 1000x lebih besar (0.001 BTC → Rp 1.055.254.200, seharusnya ~Rp 1.055.254). Berlaku untuk Beli/Jual dan Limit/Market. Test ini sengaja dibiarkan gagal sebagai bukti di Bug Report.
 

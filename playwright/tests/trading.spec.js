@@ -1,5 +1,5 @@
 // UI automation Trading Simulator (Part 2 QA Pre-Test).
-// ID di judul test merujuk ke Google Sheet tab "UI Test Cases".
+// ID test (UI-040 s.d. UI-050) dipakai juga di README dan Bug Report (BUG-001, BUG-003).
 const { test, expect } = require('@playwright/test');
 const { TradingPage } = require('../pages/TradingPage');
 
