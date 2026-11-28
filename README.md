@@ -54,6 +54,7 @@ npm install
 npx playwright install chromium
 npm test               # headless
 npm run test:headed    # dengan browser terlihat
+npm run test:slow      # mode demo: browser terlihat + jeda 1 detik tiap aksi
 npm run report         # buka HTML report
 ```
 
@@ -68,6 +69,7 @@ python -m venv .venv
 pip install -r requirements.txt
 pytest                  # headless, report di reports/report.html
 HEADLESS=0 pytest       # dengan browser terlihat (Windows PowerShell: $env:HEADLESS=0; pytest)
+HEADLESS=0 SLOW_MO=1 pytest   # mode demo: jeda 1 detik tiap aksi (PowerShell: $env:HEADLESS=0; $env:SLOW_MO=1; pytest)
 ```
 
 ## Catatan & asumsi

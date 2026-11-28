@@ -15,6 +15,12 @@ test.describe('Trading Simulator - basic trading flow', () => {
     await trading.open();
   });
 
+  // Mode lambat (npm run test:slow): tahan browser sebentar agar hasil akhir terlihat
+  test.afterEach(async ({ page }, testInfo) => {
+    const pause = testInfo.config.metadata.pauseAfterTestMs;
+    if (pause) await page.waitForTimeout(pause);
+  });
+
   test('UI-040 | Halaman trading simulator termuat lengkap', async () => {
     await expect(trading.pairSymbol).toHaveText('BTC/IDR');
     await expect(trading.lastPrice).toHaveText(/^Rp [\d.]+$/);

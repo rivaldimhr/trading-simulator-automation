@@ -2,12 +2,18 @@
 
 Semua locator ada di kelas ini dan memakai atribut data-testid dari aplikasi.
 """
+import os
 import re
+import time
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
+
+
+# Mode lambat untuk demo: jeda (detik) setelah setiap klik/ketik. Contoh: SLOW_MO=1
+SLOW_MO = float(os.getenv("SLOW_MO", "0"))
 
 
 def tid(test_id):
@@ -56,6 +62,7 @@ class TradingPage:
 
     def click(self, locator):
         self.wait.until(EC.element_to_be_clickable(locator)).click()
+        time.sleep(SLOW_MO)
 
     def fill_amount(self, amount):
         field = self.wait.until(EC.visibility_of_element_located(self.AMOUNT_INPUT))
@@ -63,6 +70,7 @@ class TradingPage:
         field.send_keys(Keys.BACKSPACE)
         if amount != "":
             field.send_keys(str(amount))
+        time.sleep(SLOW_MO)
 
     def prepare_market_order(self, side, amount):
         self.click(self.BUY_TAB if side == "buy" else self.SELL_TAB)
@@ -81,6 +89,7 @@ class TradingPage:
         self.prepare_market_order("buy", amount)
         btn = self.wait.until(EC.element_to_be_clickable(self.SUBMIT_BUTTON))
         ActionChains(self.driver).double_click(btn).perform()
+        time.sleep(SLOW_MO)
 
     # ---------- reads ----------
     def text(self, locator):

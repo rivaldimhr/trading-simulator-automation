@@ -1,4 +1,5 @@
 import os
+import time
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -14,6 +15,10 @@ def driver(request):
     options.add_argument("--window-size=1366,900")
     drv = webdriver.Chrome(options=options)  # Selenium Manager mengunduh driver otomatis
     yield drv
+    # mode lambat: tahan browser sebentar agar hasil akhir terlihat
+    slow_mo = float(os.getenv("SLOW_MO", "0"))
+    if slow_mo:
+        time.sleep(slow_mo * 3)
     # simpan screenshot jika test gagal
     rep = getattr(request.node, "rep_call", None)
     if rep is not None and rep.failed:
